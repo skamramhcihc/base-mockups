@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 — Сторінка креатора · Привітання</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* greeting cards grid */
+  .greeting-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .g-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; cursor: pointer; transition: box-shadow 0.15s, transform 0.12s; }
+  .g-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.10); transform: translateY(-2px); }
+  .g-card-cover { height: 140px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .g-cover-emoji { font-size: 40px; }
+  .g-badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.35); backdrop-filter: blur(6px); color: white; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px; }
+  .g-badge-sold { background: rgba(220,38,38,0.8); }
+  .g-card-body { padding: 14px 16px; }
+  .g-card-type { font-size: 11px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .g-card-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 5px; }
+  .g-card-desc { font-size: 13px; color: #666; line-height: 1.4; margin-bottom: 10px; min-height: 36px; }
+  .g-card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .g-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .g-price { font-size: 20px; font-weight: 800; color: #1a1a1a; }
+  .g-price-sub { font-size: 11px; color: #aaa; }
+  .btn-order { background: #7c3aed; color: white; border: none; border-radius: 10px; padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-order-disabled { background: #f0f0f0; color: #aaa; border: none; border-radius: 10px; padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: not-allowed; }
+
+  /* daily support banner */
+  .daily-banner { background: white; border-radius: 14px; border: 1px solid #e4e4e4; padding: 16px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .daily-icon { width: 44px; height: 44px; border-radius: 12px; background: #fce7f3; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .daily-body { flex: 1; }
+  .daily-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .daily-sub { font-size: 13px; color: #888; }
+  .btn-connect { background: white; color: #1a1a1a; border: 1px solid #e4e4e4; border-radius: 10px; padding: 8px 18px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="index.html">← Назад</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#7c3aed;">🐱</div>
+    <div><div class="user-pill-name">maks_ram</div><div class="user-pill-role">Підписник</div></div>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-avatar" style="background:#1a1a1a;">м</div>
+  <div class="hero-name">monobank</div>
+  <div class="hero-socials">
+    <div class="social-icon">▶</div>
+    <div class="social-icon">✈</div>
+    <div class="social-icon">📷</div>
+    <div class="social-icon">♪</div>
+    <div class="social-icon">🔗</div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="pub-tabs-wrap">
+  <div class="pub-tabs">
+    <div class="pub-tab">Платне повідомлення</div>
+    <div class="pub-tab">Підписка</div>
+    <div class="pub-tab active">Привітання</div>
+    <div class="pub-tab">Дописи</div>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="pub-content">
+
+  <!-- state label -->
+  <div class="state-label" style="margin-bottom:20px;">Таб «Привітання» · кілька типів від одного креатора</div>
+
+  <div class="greeting-grid">
+
+    <!-- Type 1: Standard -->
+    <div class="g-card">
+      <div class="g-card-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+        <div class="g-cover-emoji">🎬</div>
+        <div class="g-badge">залишилось 3</div>
+      </div>
+      <div class="g-card-body">
+        <div class="g-card-type">Стандартне</div>
+        <div class="g-card-title">Персональне привітання</div>
+        <div class="g-card-desc">Відеопривітання з будь-якого приводу — день народження, випуск, весілля та інше.</div>
+        <div class="g-card-meta">
+          <span class="meta-pill">⏱ до 3 хв</span>
+          <span class="meta-pill">📅 до 3 днів</span>
+        </div>
+        <div class="g-card-footer">
+          <div>
+            <div class="g-price">1 200 ₴</div>
+            <div class="g-price-sub">за відео</div>
+          </div>
+          <button class="btn-order">Замовити</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type 2: Express -->
+    <div class="g-card">
+      <div class="g-card-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);">
+        <div class="g-cover-emoji">⚡</div>
+        <div class="g-badge" style="background:rgba(0,0,0,0.4);">залишилось 1</div>
+      </div>
+      <div class="g-card-body">
+        <div class="g-card-type">Термінове</div>
+        <div class="g-card-title">Привітання за 24 години</div>
+        <div class="g-card-desc">Якщо свято вже завтра — запишемо і відправимо протягом доби.</div>
+        <div class="g-card-meta">
+          <span class="meta-pill">⏱ до 2 хв</span>
+          <span class="meta-pill">⚡ 24 год</span>
+        </div>
+        <div class="g-card-footer">
+          <div>
+            <div class="g-price">2 500 ₴</div>
+            <div class="g-price-sub">за відео</div>
+          </div>
+          <button class="btn-order">Замовити</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type 3: Business (sold out) -->
+    <div class="g-card" style="opacity:0.7;">
+      <div class="g-card-cover" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3c);">
+        <div class="g-cover-emoji">🏢</div>
+        <div class="g-badge g-badge-sold">розпродано</div>
+      </div>
+      <div class="g-card-body">
+        <div class="g-card-type">Корпоративне</div>
+        <div class="g-card-title">Для бізнесу та команд</div>
+        <div class="g-card-desc">Вітання для партнерів, колег або корпоративних заходів від команди mono.</div>
+        <div class="g-card-meta">
+          <span class="meta-pill">⏱ до 5 хв</span>
+          <span class="meta-pill">📅 до 5 днів</span>
+        </div>
+        <div class="g-card-footer">
+          <div>
+            <div class="g-price">5 000 ₴</div>
+            <div class="g-price-sub">за відео</div>
+          </div>
+          <button class="btn-order-disabled">Недоступно</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

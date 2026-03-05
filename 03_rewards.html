@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 — Підтвердження замовлення</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .confirm-wrap { max-width: 600px; margin: 0 auto; padding: 48px 32px; }
+
+  /* top success banner */
+  .confirm-banner { background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: 20px; padding: 40px 32px; text-align: center; color: white; margin-bottom: 24px; }
+  .confirm-icon { font-size: 56px; margin-bottom: 14px; }
+  .confirm-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .confirm-sub { font-size: 15px; opacity: 0.85; line-height: 1.55; }
+
+  /* order summary card */
+  .order-summary { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; margin-bottom: 20px; }
+  .order-summary-header { padding: 16px 20px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 12px; }
+  .order-summary-cover { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .order-summary-type { font-size: 11px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.4px; }
+  .order-summary-name { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .order-summary-num { margin-left: auto; font-size: 13px; color: #aaa; }
+
+  .order-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 20px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .order-row:last-child { border-bottom: none; }
+  .order-row-label { color: #888; }
+  .order-row-value { font-weight: 500; color: #1a1a1a; }
+  .order-row-paid { font-weight: 800; font-size: 18px; color: #7c3aed; }
+
+  /* hold note */
+  .hold-note { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: #166534; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+  .hold-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* status steps */
+  .steps-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 22px; margin-bottom: 20px; }
+  .steps-title { font-size: 13px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 20px; }
+  .step-item { display: flex; gap: 14px; align-items: flex-start; position: relative; padding-bottom: 16px; }
+  .step-item:last-child { padding-bottom: 0; }
+  .step-connector { position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: #e4e4e4; }
+  .step-connector-done { background: #16a34a; }
+  .step-connector-active { background: linear-gradient(to bottom, #7c3aed, #e4e4e4); }
+  .step-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; z-index: 1; }
+  .step-dot-done { background: #dcfce7; color: #16a34a; }
+  .step-dot-active { background: #ede9fe; color: #7c3aed; }
+  .step-dot-pending { background: #f3f4f6; color: #9ca3af; }
+  .step-name { font-size: 14px; font-weight: 600; color: #1a1a1a; padding-top: 4px; }
+  .step-name-pending { color: #aaa; font-weight: 500; }
+  .step-sub { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+  /* action buttons */
+  .action-row { display: flex; gap: 10px; }
+
+  /* creator link */
+  .creator-link { display: flex; align-items: center; gap: 12px; background: white; border-radius: 14px; border: 1px solid #e4e4e4; padding: 14px 18px; text-decoration: none; color: inherit; }
+  .creator-avatar { width: 40px; height: 40px; border-radius: 50%; background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: white; flex-shrink: 0; }
+  .creator-info { flex: 1; }
+  .creator-name { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .creator-sub { font-size: 13px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="01_creator_page.html">← До сторінки</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#7c3aed;">🐱</div>
+    <div><div class="user-pill-name">maks_ram</div><div class="user-pill-role">Підписник</div></div>
+  </div>
+</div>
+
+<div class="confirm-wrap">
+
+  <!-- STATE A: Paid, waiting for creator -->
+  <div class="state-label" style="margin-bottom:20px;">Стан А — Оплата пройшла · очікує підтвердження</div>
+
+  <div class="confirm-banner">
+    <div class="confirm-icon">✅</div>
+    <div class="confirm-title">Оплата пройшла!</div>
+    <div class="confirm-sub">Замовлення надіслано до monobank.<br>Очікуйте підтвердження — зазвичай протягом кількох годин.</div>
+  </div>
+
+  <div class="order-summary">
+    <div class="order-summary-header">
+      <div class="order-summary-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+      <div>
+        <div class="order-summary-type">Стандартне привітання</div>
+        <div class="order-summary-name">monobank</div>
+      </div>
+      <div class="order-summary-num">#1042</div>
+    </div>
+    <div class="order-row"><span class="order-row-label">Для кого</span><span class="order-row-value">Олена</span></div>
+    <div class="order-row"><span class="order-row-label">Тематика</span><span class="order-row-value">🎂 День народження</span></div>
+    <div class="order-row"><span class="order-row-label">Термін виконання</span><span class="order-row-value">до 3 днів</span></div>
+    <div class="order-row"><span class="order-row-label">Замовлено</span><span class="order-row-value">05.03.2026 · 14:22</span></div>
+    <div class="order-row"><span class="order-row-label">Оплачено</span><span class="order-row-paid">1 200 ₴</span></div>
+  </div>
+
+  <div class="hold-note">
+    <div class="hold-icon">🔒</div>
+    <div>Кошти утримуються на холді до виконання замовлення. Якщо автор відмовить або не встигне — повернемо 100% автоматично.</div>
+  </div>
+
+  <div class="steps-card">
+    <div class="steps-title">Статус замовлення</div>
+    <div class="step-item">
+      <div class="step-connector step-connector-done"></div>
+      <div class="step-dot step-dot-done">✓</div>
+      <div><div class="step-name">Оплата отримана</div><div class="step-sub">05.03.2026 · 14:22 · кошти на холді</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-connector step-connector-active"></div>
+      <div class="step-dot step-dot-active">⏳</div>
+      <div><div class="step-name">Очікує підтвердження</div><div class="step-sub">Автор переглядає замовлення</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-connector"></div>
+      <div class="step-dot step-dot-pending">3</div>
+      <div><div class="step-name step-name-pending">Відео записується</div><div class="step-sub">Виконання до 3 днів після підтвердження</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot step-dot-pending">4</div>
+      <div><div class="step-name step-name-pending">Відео готове</div><div class="step-sub">Отримаєте сповіщення на email</div></div>
+    </div>
+  </div>
+
+  <div class="action-row" style="margin-bottom:20px;">
+    <a href="07_user_rewards.html" class="btn btn-secondary" style="flex:1;text-align:center;text-decoration:none;">Мої замовлення</a>
+    <a href="01_creator_page.html" class="btn btn-secondary" style="flex:1;text-align:center;text-decoration:none;">До сторінки автора</a>
+  </div>
+
+  <hr class="divider" style="margin-bottom:20px;">
+
+  <!-- Creator card -->
+  <a href="01_creator_page.html" class="creator-link">
+    <div class="creator-avatar">м</div>
+    <div class="creator-info">
+      <div class="creator-name">monobank</div>
+      <div class="creator-sub">Переглянути сторінку автора</div>
+    </div>
+    <span style="color:#aaa;font-size:18px;">›</span>
+  </a>
+
+  <hr class="state-sep" style="margin:40px 0;">
+
+  <!-- STATE B: Confirmed, in progress -->
+  <div class="state-label" style="margin-bottom:20px;">Стан Б — Підтверджено · відео записується</div>
+
+  <div class="confirm-banner" style="background:linear-gradient(135deg,#2563eb,#60a5fa);">
+    <div class="confirm-icon">🎬</div>
+    <div class="confirm-title">Автор прийняв замовлення</div>
+    <div class="confirm-sub">monobank вже записує привітання для Олени.<br>Очікуйте до 08.03.2026.</div>
+  </div>
+
+  <div class="order-summary">
+    <div class="order-summary-header">
+      <div class="order-summary-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+      <div>
+        <div class="order-summary-type">Стандартне привітання</div>
+        <div class="order-summary-name">monobank</div>
+      </div>
+      <div class="order-summary-num">#1042</div>
+    </div>
+    <div class="order-row"><span class="order-row-label">Для кого</span><span class="order-row-value">Олена</span></div>
+    <div class="order-row"><span class="order-row-label">Тематика</span><span class="order-row-value">🎂 День народження</span></div>
+    <div class="order-row"><span class="order-row-label">Дедлайн</span><span class="order-row-value" style="color:#2563eb;font-weight:600;">до 08.03.2026</span></div>
+    <div class="order-row"><span class="order-row-label">Оплачено</span><span class="order-row-paid">1 200 ₴</span></div>
+  </div>
+
+  <div class="steps-card">
+    <div class="steps-title">Статус замовлення</div>
+    <div class="step-item">
+      <div class="step-connector step-connector-done"></div>
+      <div class="step-dot step-dot-done">✓</div>
+      <div><div class="step-name">Оплата отримана</div><div class="step-sub">05.03.2026 · 14:22</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-connector step-connector-done"></div>
+      <div class="step-dot step-dot-done">✓</div>
+      <div><div class="step-name">Підтверджено автором</div><div class="step-sub">05.03.2026 · 15:40</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-connector step-connector-active"></div>
+      <div class="step-dot step-dot-active">🎬</div>
+      <div><div class="step-name">Відео записується</div><div class="step-sub">Дедлайн: 08.03.2026</div></div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot step-dot-pending">4</div>
+      <div><div class="step-name step-name-pending">Відео готове</div><div class="step-sub">Отримаєте сповіщення</div></div>
+    </div>
+  </div>
+
+  <a href="07_user_rewards.html" class="btn btn-secondary btn-full" style="text-align:center;text-decoration:none;display:block;">Мої замовлення</a>
+
+</div>
+</body>
+</html>

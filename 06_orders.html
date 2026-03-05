@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 — Привітання (Адмінка креатора)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* page header row */
+  .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+
+  /* filter tabs */
+  .filter-tabs { display: flex; gap: 0; border-bottom: 1px solid #e4e4e4; margin-bottom: 28px; }
+  .ftab { padding: 10px 16px; font-size: 14px; color: #888; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+  .ftab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; font-weight: 600; }
+
+  /* type group */
+  .type-group { margin-bottom: 32px; }
+
+  .group-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .group-cover { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .group-info { flex: 1; }
+  .group-title { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+  .group-meta { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .group-actions { display: flex; align-items: center; gap: 8px; }
+
+  /* orders list card */
+  .list-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; }
+  .list-row { display: flex; align-items: center; padding: 13px 18px; border-bottom: 1px solid #f0f0f0; gap: 12px; cursor: pointer; transition: background 0.1s; }
+  .list-row:last-child { border-bottom: none; }
+  .list-row:hover { background: #fafafa; }
+  .list-row.new { background: #fdf8ff; }
+  .list-row.new:hover { background: #f5efff; }
+
+  .user-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-size: 14px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-sub { font-size: 12px; color: #aaa; }
+  .order-theme { font-size: 13px; color: #555; white-space: nowrap; flex-shrink: 0; }
+  .order-deadline { font-size: 12px; color: #aaa; white-space: nowrap; width: 86px; flex-shrink: 0; }
+  .order-deadline.urgent { color: #dc2626; font-weight: 600; }
+  .order-price { font-size: 14px; font-weight: 700; color: #16a34a; white-space: nowrap; width: 76px; text-align: right; flex-shrink: 0; }
+  .action-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+  /* empty group state */
+  .group-empty { background: white; border-radius: 14px; border: 1px dashed #e4e4e4; padding: 20px; text-align: center; color: #aaa; font-size: 13px; }
+
+  /* add type button */
+  .btn-add-type { display: flex; align-items: center; gap: 10px; background: white; border: 2px dashed #c4b5fd; border-radius: 14px; padding: 16px 20px; cursor: pointer; color: #7c3aed; font-size: 14px; font-weight: 600; transition: all 0.15s; text-decoration: none; }
+  .btn-add-type:hover { background: #fdf8ff; border-color: #7c3aed; }
+  .btn-add-type-icon { width: 28px; height: 28px; border-radius: 50%; background: #ede9fe; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+
+  /* detail layout */
+  .detail-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .detail-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 22px; margin-bottom: 16px; }
+  .detail-card-title { font-size: 12px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+  .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: #888; }
+  .detail-value { font-weight: 500; color: #1a1a1a; }
+  .comment-box { background: #f9f9fb; border-radius: 10px; padding: 14px; font-size: 14px; color: #3a3a3c; line-height: 1.6; }
+  .upload-area { border: 2px dashed #16a34a; border-radius: 12px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; background: #f0fdf4; margin-bottom: 14px; }
+  .upload-area-icon { font-size: 22px; }
+  .upload-area-title { font-size: 14px; font-weight: 600; color: #16a34a; }
+  .upload-area-sub { font-size: 12px; color: #aaa; }
+
+  .user-side-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 20px; }
+  .user-side-avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px; }
+  .user-side-name { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+  .user-side-handle { font-size: 13px; color: #aaa; margin-bottom: 12px; }
+  .user-side-stats { display: flex; gap: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
+  .uss { text-align: center; }
+  .uss-num { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .uss-label { font-size: 11px; color: #aaa; }
+
+  /* type info chip in detail */
+  .type-chip { display: inline-flex; align-items: center; gap: 8px; background: #f7f7f7; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; }
+  .type-chip-cover { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .type-chip-name { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+  .type-chip-price { font-size: 13px; color: #aaa; margin-left: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="index.html">← Всі екрани</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#1a1a1a;">м</div>
+    <div><div class="user-pill-name">monobank</div><div class="user-pill-role">Креатор</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-item"><span class="sidebar-icon">📊</span> Статистика</div>
+    <div class="sidebar-item"><span class="sidebar-icon">👥</span> Підписники</div>
+    <div class="sidebar-item"><span class="sidebar-icon">💰</span> Зарахування</div>
+    <div class="sidebar-item"><span class="sidebar-icon">🔲</span> Віджети</div>
+    <div class="sidebar-item"><span class="sidebar-icon">📝</span> Дописи</div>
+    <div class="sidebar-item"><span class="sidebar-icon">🎫</span> Рівні підписок</div>
+    <div class="sidebar-item active"><span class="sidebar-icon">🎬</span> Привітання <span class="sidebar-badge">9</span></div>
+    <div class="sidebar-item"><span class="sidebar-icon">🎨</span> Власний скін картки</div>
+  </div>
+
+  <div class="main">
+    <div class="content-wrap">
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- STATE A: Tab "Нові" — grouped by type       -->
+      <!-- ═══════════════════════════════════════════ -->
+      <div class="state-label">Стан А — Таб «Нові» · замовлення по типах</div>
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">Привітання</div>
+          <div class="page-sub" style="margin-bottom:0;">3 активних типи · 9 нових замовлень</div>
+        </div>
+        <a href="05_type_settings.html" class="btn btn-primary btn-sm" style="text-decoration:none;margin-top:6px;">+ Додати тип</a>
+      </div>
+
+      <div class="filter-tabs">
+        <div class="ftab active">Нові <span class="tab-badge tab-badge-red">9</span></div>
+        <div class="ftab">В роботі <span class="tab-badge tab-badge-blue">4</span></div>
+        <div class="ftab">Завершені</div>
+      </div>
+
+      <!-- Group 1: Standard -->
+      <div class="type-group">
+        <div class="group-header">
+          <div class="group-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+          <div class="group-info">
+            <div class="group-title">Персональне привітання</div>
+            <div class="group-meta">Стандартне · 1 200 ₴ · до 3 днів</div>
+          </div>
+          <div class="group-actions">
+            <span class="badge badge-new">7 нових</span>
+            <a href="05_type_settings.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⚙ Налаштувати</a>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-row new">
+            <div class="user-avatar" style="background:#fef3c7;">😊</div>
+            <div class="user-info">
+              <div class="user-name">Андрій Коваленко</div>
+              <div class="user-sub">@andriy_k · 5 хв тому</div>
+            </div>
+            <div class="order-theme">🎂 День народження · Олена</div>
+            <div class="order-deadline urgent">до 08.03 ⚠️</div>
+            <div class="order-price">1 200 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+          <div class="list-row new">
+            <div class="user-avatar" style="background:#dcfce7;">🙂</div>
+            <div class="user-info">
+              <div class="user-name">Марія Левченко</div>
+              <div class="user-sub">@mariia_l · 23 хв тому</div>
+            </div>
+            <div class="order-theme">💍 Весілля · Роман</div>
+            <div class="order-deadline">до 09.03</div>
+            <div class="order-price">1 200 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+          <div class="list-row new">
+            <div class="user-avatar" style="background:#dbeafe;">😄</div>
+            <div class="user-info">
+              <div class="user-name">Олег Петренко</div>
+              <div class="user-sub">@oleg_p · 2 год тому</div>
+            </div>
+            <div class="order-theme">💪 Мотивація · Іванко</div>
+            <div class="order-deadline">до 10.03</div>
+            <div class="order-price">1 200 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+          <div class="list-row" style="opacity:0.55;">
+            <div class="user-avatar" style="background:#fce7f3;">😐</div>
+            <div class="user-info">
+              <div class="user-name">Тетяна Волошин</div>
+              <div class="user-sub">@tetiana_v · 5 год тому</div>
+            </div>
+            <div class="order-theme">🎓 Випуск · Сашко</div>
+            <div class="order-deadline">до 11.03</div>
+            <div class="order-price">1 200 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2: Express -->
+      <div class="type-group">
+        <div class="group-header">
+          <div class="group-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);">⚡</div>
+          <div class="group-info">
+            <div class="group-title">Термінове за 24 год</div>
+            <div class="group-meta">Термінове · 2 500 ₴ · 24 год</div>
+          </div>
+          <div class="group-actions">
+            <span class="badge badge-new">2 нових</span>
+            <a href="05_type_settings.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⚙ Налаштувати</a>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-row new">
+            <div class="user-avatar" style="background:#fee2e2;">😬</div>
+            <div class="user-info">
+              <div class="user-name">Василь Гнатенко</div>
+              <div class="user-sub">@vasyl_h · 10 хв тому</div>
+            </div>
+            <div class="order-theme">🎂 День народження · Ліля</div>
+            <div class="order-deadline urgent">до 06.03 ⚠️</div>
+            <div class="order-price">2 500 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+          <div class="list-row new">
+            <div class="user-avatar" style="background:#fce7f3;">😅</div>
+            <div class="user-info">
+              <div class="user-name">Юлія Кравець</div>
+              <div class="user-sub">@yulia_k · 1 год тому</div>
+            </div>
+            <div class="order-theme">💍 Весілля · Микола</div>
+            <div class="order-deadline urgent">до 07.03</div>
+            <div class="order-price">2 500 ₴</div>
+            <div class="action-btns">
+              <button class="btn btn-danger-soft btn-sm">Відмовити</button>
+              <button class="btn btn-primary btn-sm">Прийняти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: Corporate — no new orders -->
+      <div class="type-group">
+        <div class="group-header">
+          <div class="group-cover" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3c);">🏢</div>
+          <div class="group-info">
+            <div class="group-title">Корпоративне</div>
+            <div class="group-meta">Корпоративне · 5 000 ₴ · до 5 днів · <span style="color:#9ca3af;">● Розпродано</span></div>
+          </div>
+          <div class="group-actions">
+            <a href="05_type_settings.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⚙ Налаштувати</a>
+          </div>
+        </div>
+        <div class="group-empty">Нових замовлень немає — тип розпродано</div>
+      </div>
+
+      <!-- Add type -->
+      <a href="05_type_settings.html" class="btn-add-type">
+        <div class="btn-add-type-icon">+</div>
+        Додати новий тип привітання
+      </a>
+
+      <hr class="state-sep">
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- STATE B: Tab "В роботі"                     -->
+      <!-- ═══════════════════════════════════════════ -->
+      <div style="padding-top:40px;">
+        <div class="state-label">Стан Б — Таб «В роботі»</div>
+
+        <div class="page-header">
+          <div>
+            <div class="page-title">Привітання</div>
+            <div class="page-sub" style="margin-bottom:0;">3 активних типи</div>
+          </div>
+          <a href="05_type_settings.html" class="btn btn-primary btn-sm" style="text-decoration:none;margin-top:6px;">+ Додати тип</a>
+        </div>
+
+        <div class="filter-tabs">
+          <div class="ftab">Нові <span class="tab-badge tab-badge-red">9</span></div>
+          <div class="ftab active">В роботі <span class="tab-badge tab-badge-blue">4</span></div>
+          <div class="ftab">Завершені</div>
+        </div>
+
+        <!-- Standard group, in progress -->
+        <div class="type-group">
+          <div class="group-header">
+            <div class="group-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+            <div class="group-info">
+              <div class="group-title">Персональне привітання</div>
+              <div class="group-meta">Стандартне · 1 200 ₴</div>
+            </div>
+            <div class="group-actions">
+              <span class="badge badge-working">3 в роботі</span>
+              <a href="05_type_settings.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⚙ Налаштувати</a>
+            </div>
+          </div>
+
+          <div class="list-card">
+            <div class="list-row">
+              <div class="user-avatar" style="background:#fef3c7;">😊</div>
+              <div class="user-info">
+                <div class="user-name">Тетяна Власенко</div>
+                <div class="user-sub">@tetiana_v · 03.03.2026</div>
+              </div>
+              <div class="order-theme">🎂 День народження · Сашко</div>
+              <div class="order-deadline urgent">до 06.03 ⚠️</div>
+              <div class="order-price">1 200 ₴</div>
+              <div class="action-btns">
+                <button class="btn btn-success btn-sm">↑ Завантажити</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="user-avatar" style="background:#dbeafe;">😄</div>
+              <div class="user-info">
+                <div class="user-name">Дмитро Кравченко</div>
+                <div class="user-sub">@dmytro_k · 03.03.2026</div>
+              </div>
+              <div class="order-theme">🎓 Випуск · Ксенія</div>
+              <div class="order-deadline">до 07.03</div>
+              <div class="order-price">1 200 ₴</div>
+              <div class="action-btns">
+                <button class="btn btn-success btn-sm">↑ Завантажити</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="user-avatar" style="background:#dcfce7;">😎</div>
+              <div class="user-info">
+                <div class="user-name">Ірина Мельник</div>
+                <div class="user-sub">@iryna_m · 04.03.2026</div>
+              </div>
+              <div class="order-theme">💍 Весілля · Микола</div>
+              <div class="order-deadline">до 08.03</div>
+              <div class="order-price">1 200 ₴</div>
+              <div class="action-btns">
+                <button class="btn btn-success btn-sm">↑ Завантажити</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Express group, in progress -->
+        <div class="type-group">
+          <div class="group-header">
+            <div class="group-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);">⚡</div>
+            <div class="group-info">
+              <div class="group-title">Термінове за 24 год</div>
+              <div class="group-meta">Термінове · 2 500 ₴</div>
+            </div>
+            <div class="group-actions">
+              <span class="badge badge-working">1 в роботі</span>
+              <a href="05_type_settings.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⚙ Налаштувати</a>
+            </div>
+          </div>
+
+          <div class="list-card">
+            <div class="list-row">
+              <div class="user-avatar" style="background:#fce7f3;">😅</div>
+              <div class="user-info">
+                <div class="user-name">Василь Гнатенко</div>
+                <div class="user-sub">@vasyl_h · 04.03.2026</div>
+              </div>
+              <div class="order-theme">🎂 День народження · Ліля</div>
+              <div class="order-deadline urgent">до 06.03 ⚠️</div>
+              <div class="order-price">2 500 ₴</div>
+              <div class="action-btns">
+                <button class="btn btn-success btn-sm">↑ Завантажити</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="state-sep">
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- STATE C: Order detail view                  -->
+      <!-- ═══════════════════════════════════════════ -->
+      <div style="padding-top:40px;">
+        <div class="state-label">Стан В — Деталі замовлення (клік по рядку)</div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+          <a href="#" class="back-link">← Назад</a>
+          <span style="font-size:20px;font-weight:800;color:#1a1a1a;">Замовлення #1042</span>
+          <span class="badge badge-working">⏳ Готується</span>
+        </div>
+
+        <!-- type chip -->
+        <div class="type-chip">
+          <div class="type-chip-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+          <span class="type-chip-name">Персональне привітання</span>
+          <span class="type-chip-price">· 1 200 ₴</span>
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <div class="detail-card">
+              <div class="detail-card-title">Деталі замовлення</div>
+              <div class="detail-row"><span class="detail-label">Тематика</span><span class="detail-value">🎂 День народження</span></div>
+              <div class="detail-row"><span class="detail-label">Для кого</span><span class="detail-value">Сашко</span></div>
+              <div class="detail-row"><span class="detail-label">Сума</span><span class="detail-value" style="font-weight:800;font-size:16px;color:#16a34a;">1 200 ₴</span></div>
+              <div class="detail-row"><span class="detail-label">Замовлено</span><span class="detail-value">03.03.2026 · 14:22</span></div>
+              <div class="detail-row"><span class="detail-label">Дедлайн</span><span class="detail-value" style="color:#dc2626;font-weight:600;">06.03.2026 (завтра) ⚠️</span></div>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-card-title">Побажання замовника</div>
+              <div class="comment-box">«Будь ласка, скажіть йому що він найкращий тато на світі! Він вас дуже поважає і слідкує за вашою діяльністю вже 3 роки. Буде дуже приємний сюрприз.»</div>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-card-title">Завантажити відео</div>
+              <div class="upload-area">
+                <div class="upload-area-icon">🎬</div>
+                <div class="upload-area-title">Перетягніть або виберіть відео</div>
+                <div class="upload-area-sub">до 1 ГБ · рекомендовано 30 сек – 3 хв</div>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-danger-soft" style="flex:1;">Відмовити від замовлення</button>
+                <button class="btn btn-success" style="flex:2;display:flex;align-items:center;justify-content:center;gap:8px;">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V3M4 7l4-4 4 4M2 14h12" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Завантажити відео
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="user-side-card">
+              <div class="user-side-avatar" style="background:#fef3c7;">😊</div>
+              <div class="user-side-name">Тетяна Власенко</div>
+              <div class="user-side-handle">@tetiana_v</div>
+              <div style="font-size:13px;color:#888;margin-bottom:3px;">📧 tetiana@email.com</div>
+              <div style="font-size:13px;color:#aaa;">Підписник з 01.02.2026</div>
+              <div class="user-side-stats">
+                <div class="uss"><div class="uss-num">3</div><div class="uss-label">замовлення</div></div>
+                <div class="uss"><div class="uss-num">3 600 ₴</div><div class="uss-label">всього</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

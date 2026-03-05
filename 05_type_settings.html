@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — Редагування типу привітання</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .settings-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; max-width: 860px; }
+
+  /* color picker */
+  .color-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color-swatch { width: 32px; height: 32px; border-radius: 8px; cursor: pointer; border: 2px solid transparent; transition: all 0.12s; }
+  .color-swatch.selected { border-color: #1a1a1a; transform: scale(1.1); }
+
+  /* emoji picker */
+  .emoji-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .emoji-btn { width: 38px; height: 38px; border-radius: 8px; border: 1.5px solid #e4e4e4; background: white; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.12s; }
+  .emoji-btn:hover { border-color: #c4b5fd; background: #fdf8ff; }
+  .emoji-btn.selected { border-color: #7c3aed; background: #ede9fe; }
+
+  /* deadline seg */
+  .deadline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .deadline-btn { padding: 9px 6px; background: #f7f7f7; border: 1.5px solid #e4e4e4; border-radius: 10px; font-size: 13px; text-align: center; cursor: pointer; transition: all 0.12s; }
+  .deadline-btn.selected { border-color: #7c3aed; background: #ede9fe; color: #7c3aed; font-weight: 600; }
+
+  /* toggle row */
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #fafafa; border-radius: 12px; border: 1px solid #e4e4e4; }
+  .toggle-row-label { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .toggle-row-sub { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+  /* preview card */
+  .preview-label { font-size: 11px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .preview-g-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; }
+  .preview-cover { height: 130px; display: flex; align-items: center; justify-content: center; position: relative; font-size: 40px; }
+  .preview-badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.35); backdrop-filter: blur(6px); color: white; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px; }
+  .preview-body { padding: 14px 16px; }
+  .preview-type { font-size: 11px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .preview-name { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 5px; }
+  .preview-desc { font-size: 13px; color: #666; line-height: 1.4; margin-bottom: 10px; }
+  .preview-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .preview-footer { display: flex; align-items: center; justify-content: space-between; }
+  .preview-price { font-size: 20px; font-weight: 800; color: #1a1a1a; }
+  .preview-price-sub { font-size: 11px; color: #aaa; }
+  .preview-btn { background: #7c3aed; color: white; border: none; border-radius: 10px; padding: 8px 18px; font-size: 14px; font-weight: 600; }
+
+  /* danger zone */
+  .danger-zone { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 14px; padding: 18px 20px; margin-top: 24px; max-width: 860px; }
+  .danger-title { font-size: 13px; font-weight: 700; color: #e11d48; margin-bottom: 6px; }
+  .danger-sub { font-size: 13px; color: #9f1239; margin-bottom: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="04_creator_settings.html">← Типи привітань</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#1a1a1a;">м</div>
+    <div><div class="user-pill-name">monobank</div><div class="user-pill-role">Креатор</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-item"><span class="sidebar-icon">📊</span> Статистика</div>
+    <div class="sidebar-item"><span class="sidebar-icon">👥</span> Підписники</div>
+    <div class="sidebar-item"><span class="sidebar-icon">💰</span> Зарахування</div>
+    <div class="sidebar-item"><span class="sidebar-icon">🔲</span> Віджети</div>
+    <div class="sidebar-item"><span class="sidebar-icon">📝</span> Дописи</div>
+    <div class="sidebar-item"><span class="sidebar-icon">🎫</span> Рівні підписок</div>
+    <div class="sidebar-item active"><span class="sidebar-icon">🎬</span> Привітання <span class="sidebar-badge">7</span></div>
+    <div class="sidebar-item"><span class="sidebar-icon">🎨</span> Власний скін картки</div>
+  </div>
+
+  <div class="main">
+    <div class="content-wrap">
+
+      <div class="state-label" style="margin-bottom:16px;">Редагування типу · Стандартне привітання</div>
+      <div class="page-title" style="margin-bottom:24px;">Редагувати тип</div>
+
+      <div class="settings-layout">
+        <div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-section">
+              <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:18px;">Основне</div>
+
+              <div class="form-group">
+                <label class="form-label">Назва типу</label>
+                <input class="form-input" type="text" value="Персональне привітання">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Короткий опис</label>
+                <textarea class="form-input form-textarea">Відеопривітання з будь-якого приводу — день народження, випуск, весілля та інше.</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Мітка типу (відображається замовнику)</label>
+                <input class="form-input" type="text" value="Стандартне" placeholder="напр.: Стандартне, Термінове, Корпоративне">
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:18px;">Обкладинка</div>
+
+              <div class="form-group">
+                <label class="form-label">Емодзі</label>
+                <div class="emoji-row">
+                  <div class="emoji-btn selected">🎬</div>
+                  <div class="emoji-btn">⚡</div>
+                  <div class="emoji-btn">🎉</div>
+                  <div class="emoji-btn">🏢</div>
+                  <div class="emoji-btn">🎵</div>
+                  <div class="emoji-btn">💫</div>
+                  <div class="emoji-btn">🔥</div>
+                  <div class="emoji-btn">💎</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Колір фону</label>
+                <div class="color-row">
+                  <div class="color-swatch selected" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#dc2626,#f87171);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3c);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#2563eb,#60a5fa);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#16a34a,#4ade80);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#d97706,#fbbf24);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#db2777,#f472b6);"></div>
+                  <div class="color-swatch" style="background:linear-gradient(135deg,#0891b2,#22d3ee);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:18px;">Умови</div>
+
+              <div class="form-group">
+                <label class="form-label">Вартість</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input class="form-input" type="number" value="1200" style="width:140px;font-size:17px;font-weight:700;text-align:right;">
+                  <span style="font-size:15px;color:#888;">₴ за відео</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Термін виконання</label>
+                <div class="deadline-grid">
+                  <div class="deadline-btn">24 год</div>
+                  <div class="deadline-btn">48 год</div>
+                  <div class="deadline-btn selected">3 дні</div>
+                  <div class="deadline-btn">5 днів</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Максимальна тривалість відео</label>
+                <div class="deadline-grid">
+                  <div class="deadline-btn">1 хв</div>
+                  <div class="deadline-btn">2 хв</div>
+                  <div class="deadline-btn selected">3 хв</div>
+                  <div class="deadline-btn">5 хв</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Ліміт замовлень</label>
+                <div class="seg" style="max-width:280px;margin-bottom:12px;">
+                  <button class="seg-btn">Без ліміту</button>
+                  <button class="seg-btn active">Фіксована кількість</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input class="form-input" type="number" value="10" style="width:100px;font-weight:700;text-align:center;">
+                  <span style="font-size:13px;color:#888;">замовлень у черзі</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row-label">Прийом замовлень увімкнено</div>
+                  <div class="toggle-row-sub">Тип відображається на вашій сторінці</div>
+                </div>
+                <div class="toggle toggle-on"><div class="toggle-knob"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-secondary">Скасувати</button>
+            <button class="btn btn-primary" style="flex:1;">Зберегти зміни</button>
+          </div>
+
+          <!-- Danger zone -->
+          <div class="danger-zone">
+            <div class="danger-title">Видалення типу</div>
+            <div class="danger-sub">Видалення неможливе, якщо є активні замовлення. Спочатку завершіть або відхиліть всі замовлення по цьому типу.</div>
+            <button class="btn btn-danger-soft btn-sm">Видалити тип</button>
+          </div>
+
+        </div>
+
+        <!-- Live preview -->
+        <div>
+          <div class="preview-label">Попередній перегляд</div>
+          <div class="preview-g-card">
+            <div class="preview-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+              🎬
+              <div class="preview-badge">залишилось 10</div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-type">Стандартне</div>
+              <div class="preview-name">Персональне привітання</div>
+              <div class="preview-desc">Відеопривітання з будь-якого приводу — день народження, випуск, весілля та інше.</div>
+              <div class="preview-pills">
+                <span class="meta-pill">⏱ до 3 хв</span>
+                <span class="meta-pill">📅 до 3 днів</span>
+              </div>
+              <div class="preview-footer">
+                <div>
+                  <div class="preview-price">1 200 ₴</div>
+                  <div class="preview-price-sub">за відео</div>
+                </div>
+                <button class="preview-btn">Замовити</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

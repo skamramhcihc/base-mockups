@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 — Мої привітання (Адмінка замовника)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* greeting list */
+  .greeting-list { display: flex; flex-direction: column; gap: 10px; max-width: 800px; }
+
+  .gr-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; cursor: pointer; transition: box-shadow 0.15s, transform 0.1s; }
+  .gr-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-1px); }
+  .gr-card-inner { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .gr-cover { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  .gr-info { flex: 1; min-width: 0; }
+  .gr-creator { font-size: 13px; color: #aaa; margin-bottom: 2px; }
+  .gr-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+  .gr-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .gr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .gr-price { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .gr-date { font-size: 12px; color: #aaa; }
+
+  /* detail panel */
+  .detail-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; max-width: 1000px; }
+
+  .detail-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 22px; margin-bottom: 16px; }
+  .detail-card-title { font-size: 12px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+  .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: #888; }
+  .detail-value { font-weight: 500; color: #1a1a1a; }
+
+  /* video player */
+  .video-player { border-radius: 14px; overflow: hidden; background: #1a1a1a; aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; margin-bottom: 12px; }
+  .video-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #1a1a1a 0%, #2d1b69 100%); }
+  .video-play { width: 60px; height: 60px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; z-index: 1; border: 2px solid rgba(255,255,255,0.3); backdrop-filter: blur(4px); }
+  .video-label { z-index: 1; color: white; text-align: center; margin-top: 10px; }
+  .video-label-title { font-size: 14px; font-weight: 600; }
+  .video-label-sub { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+  .video-bar { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.5); padding: 8px 14px; display: flex; align-items: center; gap: 10px; z-index: 1; }
+  .video-progress { flex: 1; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; }
+  .video-time { font-size: 11px; color: rgba(255,255,255,0.8); white-space: nowrap; }
+
+  /* creator sidebar card */
+  .creator-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 20px; margin-bottom: 14px; }
+  .creator-card-cover { height: 60px; border-radius: 10px; display: flex; align-items: center; gap: 12px; padding: 0 14px; margin-bottom: 14px; }
+  .creator-card-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: white; flex-shrink: 0; }
+  .creator-card-name { font-size: 15px; font-weight: 700; color: white; }
+  .creator-card-sub { font-size: 12px; opacity: 0.75; color: white; }
+
+  /* steps compact */
+  .steps-mini { display: flex; flex-direction: column; gap: 8px; }
+  .step-mini { display: flex; align-items: center; gap: 10px; }
+  .step-mini-dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .step-mini-name { font-size: 13px; }
+  .step-mini-sub { font-size: 11px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="index.html">← Всі екрани</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#7c3aed;">🐱</div>
+    <div><div class="user-pill-name">maks_ram</div><div class="user-pill-role">Підписник</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-item"><span class="sidebar-icon">🏠</span> Головна</div>
+    <div class="sidebar-item"><span class="sidebar-icon">📬</span> Повідомлення</div>
+    <div class="sidebar-item"><span class="sidebar-icon">💳</span> Підписки</div>
+    <div class="sidebar-item active"><span class="sidebar-icon">🎁</span> Винагороди</div>
+    <div class="sidebar-item"><span class="sidebar-icon">💰</span> Транзакції</div>
+    <div class="sidebar-item"><span class="sidebar-icon">⚙️</span> Налаштування</div>
+  </div>
+
+  <div class="main">
+    <div class="content-wrap">
+
+      <div class="page-title">Винагороди</div>
+      <div class="page-sub">Ваші покупки, привітання та контент від авторів</div>
+
+      <!-- Tabs -->
+      <div class="tabs-row" style="margin-bottom:24px;">
+        <div class="tab">Всі</div>
+        <div class="tab active">Привітання <span class="tab-badge tab-badge-purple">4</span></div>
+        <div class="tab">Дописи</div>
+        <div class="tab">Рівні доступу</div>
+      </div>
+
+      <!-- STATE A: List view -->
+      <div class="state-label">Стан А — Список привітань</div>
+
+      <div class="greeting-list" style="margin-top:16px;">
+
+        <!-- Done -->
+        <div class="gr-card">
+          <div class="gr-card-inner">
+            <div class="gr-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+            <div class="gr-info">
+              <div class="gr-creator">monobank</div>
+              <div class="gr-title">Привітання для Олени · 🎂 День народження</div>
+              <div class="gr-meta">
+                <span class="badge badge-done">✓ Готово</span>
+                <span class="meta-pill">Стандартне</span>
+              </div>
+            </div>
+            <div class="gr-right">
+              <div class="gr-price">1 200 ₴</div>
+              <div class="gr-date">06.03.2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- In progress -->
+        <div class="gr-card">
+          <div class="gr-card-inner">
+            <div class="gr-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);">⚡</div>
+            <div class="gr-info">
+              <div class="gr-creator">monobank</div>
+              <div class="gr-title">Привітання для Романа · 💍 Весілля</div>
+              <div class="gr-meta">
+                <span class="badge badge-working">⏳ Готується</span>
+                <span class="meta-pill">Термінове</span>
+                <span class="meta-pill" style="color:#dc2626;">до 07.03</span>
+              </div>
+            </div>
+            <div class="gr-right">
+              <div class="gr-price">2 500 ₴</div>
+              <div class="gr-date">05.03.2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Waiting confirmation -->
+        <div class="gr-card">
+          <div class="gr-card-inner">
+            <div class="gr-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">🎬</div>
+            <div class="gr-info">
+              <div class="gr-creator">monobank</div>
+              <div class="gr-title">Привітання для Іванка · 💪 Мотивація</div>
+              <div class="gr-meta">
+                <span class="badge badge-waiting">⏳ Очікує підтвердження</span>
+                <span class="meta-pill">Стандартне</span>
+              </div>
+            </div>
+            <div class="gr-right">
+              <div class="gr-price">1 200 ₴</div>
+              <div class="gr-date">05.03.2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Declined -->
+        <div class="gr-card" style="opacity:0.6;">
+          <div class="gr-card-inner">
+            <div class="gr-cover" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3c);">🏢</div>
+            <div class="gr-info">
+              <div class="gr-creator">monobank</div>
+              <div class="gr-title">Корпоративне привітання · 🎉 Ювілей</div>
+              <div class="gr-meta">
+                <span class="badge badge-declined">✕ Відхилено</span>
+                <span class="meta-pill">Корпоративне</span>
+              </div>
+            </div>
+            <div class="gr-right">
+              <div class="gr-price" style="color:#aaa;">5 000 ₴</div>
+              <div class="gr-date">01.03.2026</div>
+              <div style="font-size:11px;color:#16a34a;font-weight:600;">повернуто</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="state-sep">
+
+      <!-- STATE B: Detail — video ready -->
+      <div style="padding-top:40px;">
+        <div class="state-label">Стан Б — Деталі · відео готове</div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin:16px 0 24px;">
+          <a href="#" class="back-link">← Назад</a>
+          <span style="font-size:20px;font-weight:800;color:#1a1a1a;">Привітання #1042</span>
+          <span class="badge badge-done">✓ Готово</span>
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <!-- Video player -->
+            <div class="detail-card">
+              <div class="detail-card-title">Ваше відео</div>
+              <div class="video-player">
+                <div class="video-bg"></div>
+                <div class="video-play">▶</div>
+                <div class="video-label">
+                  <div class="video-label-title">Привітання для Олени</div>
+                  <div class="video-label-sub">від monobank · 2:14</div>
+                </div>
+                <div class="video-bar">
+                  <div class="video-progress"></div>
+                  <div class="video-time">0:00 / 2:14</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-secondary" style="flex:1;">⬇ Завантажити</button>
+                <button class="btn btn-primary" style="flex:1;">↗ Поділитись</button>
+              </div>
+            </div>
+
+            <!-- Order details -->
+            <div class="detail-card">
+              <div class="detail-card-title">Деталі замовлення</div>
+              <div class="detail-row"><span class="detail-label">Автор</span><span class="detail-value">monobank</span></div>
+              <div class="detail-row"><span class="detail-label">Тип</span><span class="detail-value">🎬 Стандартне привітання</span></div>
+              <div class="detail-row"><span class="detail-label">Для кого</span><span class="detail-value">Олена</span></div>
+              <div class="detail-row"><span class="detail-label">Тематика</span><span class="detail-value">🎂 День народження</span></div>
+              <div class="detail-row"><span class="detail-label">Замовлено</span><span class="detail-value">05.03.2026 · 14:22</span></div>
+              <div class="detail-row"><span class="detail-label">Відео надіслано</span><span class="detail-value">06.03.2026 · 11:15</span></div>
+              <div class="detail-row"><span class="detail-label">Оплачено</span><span class="detail-value" style="font-weight:800;font-size:16px;color:#7c3aed;">1 200 ₴</span></div>
+            </div>
+          </div>
+
+          <div>
+            <!-- Creator card -->
+            <div class="creator-card">
+              <div class="creator-card-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:10px;">
+                <div class="creator-card-avatar" style="background:rgba(255,255,255,0.2);">м</div>
+                <div>
+                  <div class="creator-card-name">monobank</div>
+                  <div class="creator-card-sub">Переглянути сторінку</div>
+                </div>
+              </div>
+              <a href="01_creator_page.html" class="btn btn-secondary btn-full" style="text-align:center;text-decoration:none;display:block;">Сторінка автора</a>
+            </div>
+
+            <!-- Steps -->
+            <div class="detail-card">
+              <div class="detail-card-title">Хронологія</div>
+              <div class="steps-mini">
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Оплата отримана</div><div class="step-mini-sub">05.03 · 14:22</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Підтверджено автором</div><div class="step-mini-sub">05.03 · 15:40</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Відео надіслано</div><div class="step-mini-sub">06.03 · 11:15</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Завершено</div><div class="step-mini-sub">Кошти зараховані автору</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="state-sep">
+
+      <!-- STATE C: Detail — in progress -->
+      <div style="padding-top:40px;">
+        <div class="state-label">Стан В — Деталі · в роботі</div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin:16px 0 24px;">
+          <a href="#" class="back-link">← Назад</a>
+          <span style="font-size:20px;font-weight:800;color:#1a1a1a;">Привітання #1043</span>
+          <span class="badge badge-working">⏳ Готується</span>
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <div class="detail-card" style="background:#fdf8ff;border-color:#c4b5fd;">
+              <div style="text-align:center;padding:24px 0;">
+                <div style="font-size:48px;margin-bottom:12px;">🎬</div>
+                <div style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:6px;">Відео ще записується</div>
+                <div style="font-size:13px;color:#7c3aed;">monobank готує привітання для Романа</div>
+                <div style="font-size:13px;color:#aaa;margin-top:4px;">Дедлайн: 07.03.2026</div>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-card-title">Деталі замовлення</div>
+              <div class="detail-row"><span class="detail-label">Автор</span><span class="detail-value">monobank</span></div>
+              <div class="detail-row"><span class="detail-label">Тип</span><span class="detail-value">⚡ Термінове привітання</span></div>
+              <div class="detail-row"><span class="detail-label">Для кого</span><span class="detail-value">Роман</span></div>
+              <div class="detail-row"><span class="detail-label">Тематика</span><span class="detail-value">💍 Весілля</span></div>
+              <div class="detail-row"><span class="detail-label">Замовлено</span><span class="detail-value">05.03.2026 · 16:10</span></div>
+              <div class="detail-row"><span class="detail-label">Дедлайн</span><span class="detail-value" style="color:#dc2626;font-weight:600;">07.03.2026 ⚠️</span></div>
+              <div class="detail-row"><span class="detail-label">Оплачено</span><span class="detail-value" style="font-weight:800;font-size:16px;color:#7c3aed;">2 500 ₴</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="creator-card">
+              <div class="creator-card-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);border-radius:10px;">
+                <div class="creator-card-avatar" style="background:rgba(255,255,255,0.2);">м</div>
+                <div>
+                  <div class="creator-card-name">monobank</div>
+                  <div class="creator-card-sub">Термінове · 24 год</div>
+                </div>
+              </div>
+              <a href="01_creator_page.html" class="btn btn-secondary btn-full" style="text-align:center;text-decoration:none;display:block;">Сторінка автора</a>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-card-title">Хронологія</div>
+              <div class="steps-mini">
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Оплата отримана</div><div class="step-mini-sub">05.03 · 16:10</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-done">✓</div>
+                  <div><div class="step-mini-name" style="font-weight:600;color:#1a1a1a;">Підтверджено автором</div><div class="step-mini-sub">05.03 · 17:00</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-active">🎬</div>
+                  <div><div class="step-mini-name" style="color:#7c3aed;font-weight:600;">Відео записується</div><div class="step-mini-sub">очікуйте до 07.03</div></div>
+                </div>
+                <div class="step-mini">
+                  <div class="step-mini-dot step-dot-pending">4</div>
+                  <div><div class="step-mini-name step-name-pending" style="color:#aaa;">Відео готове</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

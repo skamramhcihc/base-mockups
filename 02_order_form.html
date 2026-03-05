@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 — Форма замовлення</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .order-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+
+  /* selected type recap */
+  .type-recap { background: white; border-radius: 16px; border: 1px solid #e4e4e4; overflow: hidden; margin-bottom: 20px; }
+  .type-recap-cover { height: 80px; display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+  .type-recap-emoji { font-size: 28px; }
+  .type-recap-info { flex: 1; }
+  .type-recap-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.4px; }
+  .type-recap-name { font-size: 17px; font-weight: 700; color: white; }
+  .type-recap-body { padding: 14px 20px; display: flex; gap: 20px; align-items: center; }
+  .type-recap-price { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+  .type-recap-price-sub { font-size: 12px; color: #aaa; }
+  .type-recap-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* form card */
+  .form-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 24px; margin-bottom: 16px; }
+  .form-card-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 18px; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+  .theme-btn { padding: 10px 6px; background: #f7f7f7; border: 1.5px solid #e4e4e4; border-radius: 10px; font-size: 13px; text-align: center; cursor: pointer; transition: all 0.12s; }
+  .theme-btn:hover { border-color: #c4b5fd; background: #fdf8ff; }
+  .theme-btn.selected { border-color: #7c3aed; background: #ede9fe; color: #7c3aed; font-weight: 600; }
+
+  /* order summary sidebar */
+  .summary-card { background: white; border-radius: 16px; border: 1px solid #e4e4e4; padding: 20px; position: sticky; top: 70px; }
+  .summary-title { font-size: 13px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+  .summary-label { color: #888; }
+  .summary-value { font-weight: 500; color: #1a1a1a; }
+  .summary-total-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 16px; border-top: 2px solid #e4e4e4; margin-top: 4px; }
+  .summary-total-label { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .summary-total-value { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+
+  .hold-note { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; color: #166534; line-height: 1.5; }
+
+  /* disclaimer inside summary */
+  .disclaimer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .disclaimer-text { font-size: 12px; color: #78350f; line-height: 1.55; margin-bottom: 10px; }
+  .disclaimer-check-row { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .disclaimer-check { width: 18px; height: 18px; border: 1.5px solid #d97706; border-radius: 4px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .disclaimer-check.checked { background: #d97706; border-color: #d97706; color: white; font-size: 11px; font-weight: 700; }
+  .disclaimer-check-label { font-size: 12px; color: #78350f; font-weight: 500; line-height: 1.4; }
+
+  /* pay button states */
+  .btn-pay { width: 100%; background: #7c3aed; color: white; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn-pay-disabled { width: 100%; background: #e4e4e4; color: #aaa; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 700; cursor: not-allowed; }
+
+  /* auth banner inside summary */
+  .auth-banner { background: #ede9fe; border: 1px solid #c4b5fd; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .auth-banner-title { font-size: 14px; font-weight: 600; color: #5b21b6; margin-bottom: 4px; }
+  .auth-banner-sub { font-size: 12px; color: #7c3aed; margin-bottom: 10px; }
+  .btn-auth { width: 100%; background: #7c3aed; color: white; border: none; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-link" href="01_creator_page.html">← Назад</a>
+    <a class="logo" href="#"><span class="logo-base">Base</span><span class="logo-beta">beta</span><span class="logo-sub">by mono</span></a>
+  </div>
+  <div class="user-pill">
+    <div class="user-pill-avatar" style="background:#7c3aed;">🐱</div>
+    <div><div class="user-pill-name">maks_ram</div><div class="user-pill-role">Підписник</div></div>
+  </div>
+</div>
+
+<div class="pub-content">
+
+  <!-- STATE A: Authorized, disclaimer unchecked -->
+  <div class="state-label" style="margin-bottom:20px;">Стан А — Авторизований · дисклеймер не підтверджено</div>
+
+  <div class="order-layout">
+    <!-- Left: form -->
+    <div>
+      <div class="type-recap">
+        <div class="type-recap-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+          <div class="type-recap-emoji">🎬</div>
+          <div class="type-recap-info">
+            <div class="type-recap-label">Стандартне</div>
+            <div class="type-recap-name">Персональне привітання</div>
+          </div>
+        </div>
+        <div class="type-recap-body">
+          <div>
+            <div class="type-recap-price">1 200 ₴</div>
+            <div class="type-recap-price-sub">за відео</div>
+          </div>
+          <div class="type-recap-pills">
+            <span class="meta-pill">⏱ до 3 хв</span>
+            <span class="meta-pill">📅 до 3 днів</span>
+            <span class="meta-pill">📦 залишилось 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-title">Деталі замовлення</div>
+        <div class="form-group">
+          <label class="form-label">Тематика</label>
+          <div class="theme-grid">
+            <div class="theme-btn selected">🎂 День народження</div>
+            <div class="theme-btn">💍 Весілля</div>
+            <div class="theme-btn">🎓 Випуск</div>
+            <div class="theme-btn">💪 Мотивація</div>
+            <div class="theme-btn">🎉 Ювілей</div>
+            <div class="theme-btn">✏️ Інше</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Для кого</label>
+          <input class="form-input" type="text" placeholder="Ім'я або нікнейм отримувача" value="Олена">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ваше побажання</label>
+          <textarea class="form-input form-textarea" style="height:100px;">Будь ласка, скажіть їй що вона найкраща мама! Вона ваш великий фанат і дивиться всі ваші відео вже 2 роки.</textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Email або Telegram для отримання (опціонально)</label>
+          <input class="form-input" type="text" placeholder="@username або email">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: summary + disclaimer + pay -->
+    <div>
+      <div class="summary-card">
+        <div class="summary-title">Підсумок</div>
+        <div class="summary-row"><span class="summary-label">Тип</span><span class="summary-value">Стандартне</span></div>
+        <div class="summary-row"><span class="summary-label">Для кого</span><span class="summary-value">Олена</span></div>
+        <div class="summary-row"><span class="summary-label">Тематика</span><span class="summary-value">🎂 День народження</span></div>
+        <div class="summary-row" style="border-bottom:none;"><span class="summary-label">Виконання</span><span class="summary-value">до 3 днів</span></div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">До оплати</span>
+          <span class="summary-total-value">1 200 ₴</span>
+        </div>
+        <div class="hold-note">🔒 Кошти утримуються до виконання. У разі відмови або прострочення — повне повернення.</div>
+        <div class="disclaimer-box">
+          <div class="disclaimer-text">Привітання записується на розсуд автора. Якщо запит суперечить цінностям автора або технічно неможливий, замовлення може бути відхилено — кошти повертаються повністю.</div>
+          <label class="disclaimer-check-row">
+            <div class="disclaimer-check"></div>
+            <span class="disclaimer-check-label">Я розумію і погоджуюсь з умовами замовлення</span>
+          </label>
+        </div>
+        <button class="btn-pay-disabled" disabled>Оплатити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="state-sep" style="margin:40px 0;">
+
+  <!-- STATE B: Authorized, disclaimer checked -->
+  <div class="state-label" style="margin-bottom:20px;">Стан Б — Авторизований · дисклеймер підтверджено</div>
+
+  <div class="order-layout">
+    <div>
+      <div class="type-recap">
+        <div class="type-recap-cover" style="background:linear-gradient(135deg,#dc2626,#f87171);">
+          <div class="type-recap-emoji">⚡</div>
+          <div class="type-recap-info">
+            <div class="type-recap-label">Термінове</div>
+            <div class="type-recap-name">Привітання за 24 години</div>
+          </div>
+        </div>
+        <div class="type-recap-body">
+          <div>
+            <div class="type-recap-price">2 500 ₴</div>
+            <div class="type-recap-price-sub">за відео</div>
+          </div>
+          <div class="type-recap-pills">
+            <span class="meta-pill">⏱ до 2 хв</span>
+            <span class="meta-pill">⚡ 24 год</span>
+            <span class="meta-pill">📦 залишилось 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-title">Деталі замовлення</div>
+        <div class="form-group">
+          <label class="form-label">Тематика</label>
+          <div class="theme-grid">
+            <div class="theme-btn">🎂 День народження</div>
+            <div class="theme-btn selected">💍 Весілля</div>
+            <div class="theme-btn">🎓 Випуск</div>
+            <div class="theme-btn">💪 Мотивація</div>
+            <div class="theme-btn">🎉 Ювілей</div>
+            <div class="theme-btn">✏️ Інше</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Для кого</label>
+          <input class="form-input" type="text" value="Роман">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ваше побажання</label>
+          <textarea class="form-input form-textarea" style="height:100px;">Роман — мій найкращий друг, завтра його весілля! Він вас обожнює і я хочу зробити йому сюрприз прямо під час банкету.</textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Email або Telegram для отримання</label>
+          <input class="form-input" type="email" value="roman_surprise@gmail.com">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="summary-card">
+        <div class="summary-title">Підсумок</div>
+        <div class="summary-row"><span class="summary-label">Тип</span><span class="summary-value">Термінове ⚡</span></div>
+        <div class="summary-row"><span class="summary-label">Для кого</span><span class="summary-value">Роман</span></div>
+        <div class="summary-row"><span class="summary-label">Тематика</span><span class="summary-value">💍 Весілля</span></div>
+        <div class="summary-row" style="border-bottom:none;"><span class="summary-label">Виконання</span><span class="summary-value">24 години</span></div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">До оплати</span>
+          <span class="summary-total-value">2 500 ₴</span>
+        </div>
+        <div class="hold-note">🔒 Кошти утримуються до виконання. У разі відмови або прострочення — повне повернення.</div>
+        <div class="disclaimer-box">
+          <div class="disclaimer-text">Привітання записується на розсуд автора. Якщо запит суперечить цінностям автора або технічно неможливий, замовлення може бути відхилено — кошти повертаються повністю.</div>
+          <label class="disclaimer-check-row">
+            <div class="disclaimer-check checked">✓</div>
+            <span class="disclaimer-check-label">Я розумію і погоджуюсь з умовами замовлення</span>
+          </label>
+        </div>
+        <button class="btn-pay">Оплатити — 2 500 ₴</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="state-sep" style="margin:40px 0;">
+
+  <!-- STATE C: Not authorized -->
+  <div class="state-label" style="margin-bottom:20px;">Стан В — Не авторизований</div>
+
+  <div class="order-layout">
+    <div>
+      <div class="type-recap">
+        <div class="type-recap-cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+          <div class="type-recap-emoji">🎬</div>
+          <div class="type-recap-info">
+            <div class="type-recap-label">Стандартне</div>
+            <div class="type-recap-name">Персональне привітання</div>
+          </div>
+        </div>
+        <div class="type-recap-body">
+          <div>
+            <div class="type-recap-price">1 200 ₴</div>
+            <div class="type-recap-price-sub">за відео</div>
+          </div>
+          <div class="type-recap-pills">
+            <span class="meta-pill">⏱ до 3 хв</span>
+            <span class="meta-pill">📅 до 3 днів</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-title">Деталі замовлення</div>
+        <div class="form-group">
+          <label class="form-label">Тематика</label>
+          <div class="theme-grid">
+            <div class="theme-btn selected">🎂 День народження</div>
+            <div class="theme-btn">💍 Весілля</div>
+            <div class="theme-btn">🎓 Випуск</div>
+            <div class="theme-btn">💪 Мотивація</div>
+            <div class="theme-btn">🎉 Ювілей</div>
+            <div class="theme-btn">✏️ Інше</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Для кого</label>
+          <input class="form-input" type="text" value="Олена">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Ваше побажання</label>
+          <textarea class="form-input form-textarea" style="height:100px;">Привіт! Привітайте мою маму з днем народження, вона дуже вас поважає!</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="summary-card">
+        <div class="summary-title">Підсумок</div>
+        <div class="summary-row"><span class="summary-label">Тип</span><span class="summary-value">Стандартне</span></div>
+        <div class="summary-row"><span class="summary-label">Для кого</span><span class="summary-value">Олена</span></div>
+        <div class="summary-row"><span class="summary-label">Тематика</span><span class="summary-value">🎂 День народження</span></div>
+        <div class="summary-row" style="border-bottom:none;"><span class="summary-label">Виконання</span><span class="summary-value">до 3 днів</span></div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">До оплати</span>
+          <span class="summary-total-value">1 200 ₴</span>
+        </div>
+        <div class="auth-banner">
+          <div class="auth-banner-title">🔐 Потрібна авторизація</div>
+          <div class="auth-banner-sub">Форма збережена — після входу повернетесь сюди</div>
+          <button class="btn-auth">Увійти в Base</button>
+        </div>
+        <button class="btn-pay-disabled" disabled>Оплатити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

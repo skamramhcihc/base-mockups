@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base by mono — Мокапи v2</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { padding: 0; }
+  .page { max-width: 960px; margin: 0 auto; padding: 40px 32px; }
+  .page-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .page-sub { font-size: 14px; color: #888; margin-bottom: 36px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card-link { background: white; border-radius: 14px; border: 1px solid #e4e4e4; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: box-shadow 0.15s, transform 0.15s; }
+  .card-link:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); transform: translateY(-2px); }
+  .card-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+  .card-body { padding: 18px 20px; border-top: 1px solid #f0f0f0; }
+  .card-num { font-size: 11px; font-weight: 600; color: #aaa; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .card-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+  .card-desc { font-size: 13px; color: #888; line-height: 1.4; margin-bottom: 10px; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .tag-user { background: #ede9fe; color: #7c3aed; }
+  .tag-creator { background: #dbeafe; color: #2563eb; }
+  .section-title { font-size: 12px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.8px; margin: 28px 0 12px; }
+</style>
+</head>
+<body>
+<div class="topnav">
+  <a class="logo" href="#">
+    <span class="logo-base">Base</span>
+    <span class="logo-beta">beta</span>
+    <span class="logo-sub">by mono</span>
+  </a>
+  <div style="font-size:13px; color:#888;">Мокапи · v2 · Кілька типів привітань</div>
+</div>
+
+<div class="page">
+  <div class="page-title">Платні привітання — v2</div>
+  <div class="page-sub">Кілька типів привітань від одного креатора. Фіксована ширина контенту.</div>
+
+  <div class="section-title">Публічна сторінка (замовник)</div>
+  <div class="grid">
+    <a class="card-link" href="01_creator_page.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#c4b5fd,#a78bfa);">🎬</div>
+      <div class="card-body">
+        <div class="card-num">01</div>
+        <div class="card-title">Сторінка креатора</div>
+        <div class="card-desc">Кілька карток привітань на табі. Форма замовлення з вибором типу.</div>
+        <span class="tag tag-user">Замовник</span>
+      </div>
+    </a>
+    <a class="card-link" href="02_order_form.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#fde68a,#fbbf24);">📋</div>
+      <div class="card-body">
+        <div class="card-num">02</div>
+        <div class="card-title">Форма замовлення</div>
+        <div class="card-desc">Вибраний тип, форма, дисклеймер, авторизація.</div>
+        <span class="tag tag-user">Замовник</span>
+      </div>
+    </a>
+    <a class="card-link" href="03_rewards.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#bbf7d0,#4ade80);">🎁</div>
+      <div class="card-body">
+        <div class="card-num">03</div>
+        <div class="card-title">Підтвердження замовлення</div>
+        <div class="card-desc">Сторінка після оплати: очікує підтвердження / в роботі.</div>
+        <span class="tag tag-user">Замовник</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">Адмінка замовника</div>
+  <div class="grid">
+    <a class="card-link" href="07_user_rewards.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#ede9fe,#7c3aed);">🎁</div>
+      <div class="card-body">
+        <div class="card-num">07</div>
+        <div class="card-title">Мої привітання</div>
+        <div class="card-desc">Вкладка «Привітання» в розділі Винагороди. Список + деталі + відеоплеєр.</div>
+        <span class="tag tag-user">Замовник</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">Адмінка креатора</div>
+  <div class="grid">
+    <a class="card-link" href="06_orders.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#cffafe,#22d3ee);">🎬</div>
+      <div class="card-body">
+        <div class="card-num">06</div>
+        <div class="card-title">Привітання</div>
+        <div class="card-desc">Замовлення по типах + кнопка «Налаштувати» у кожній групі + додати тип.</div>
+        <span class="tag tag-creator">Креатор</span>
+      </div>
+    </a>
+    <a class="card-link" href="05_type_settings.html">
+      <div class="card-thumb" style="background:linear-gradient(135deg,#fce7f3,#f472b6);">⚙️</div>
+      <div class="card-body">
+        <div class="card-num">05</div>
+        <div class="card-title">Налаштування типу</div>
+        <div class="card-desc">Форма редагування одного типу: назва, ціна, дедлайн, ліміт, обкладинка.</div>
+        <span class="tag tag-creator">Креатор</span>
+      </div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
